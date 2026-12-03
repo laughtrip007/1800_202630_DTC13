@@ -5,7 +5,7 @@
 import { db } from "/src/firebase-config.js";
 import { doc, writeBatch, deleteField } from "firebase/firestore";
 
-export const DEFAULT_AVATAR = "images/default-avatar.svg";
+const DEFAULT_AVATAR = "images/default-avatar.svg";
 
 // background + shape color
 export const AVATAR_COLORS = {

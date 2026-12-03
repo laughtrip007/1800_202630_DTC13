@@ -10,13 +10,16 @@ Developed for the COMP 1800 course at BCIT, this project applies User-Centred De
 
 ## Features
 
-- **Check a Link**: paste a URL and get a safe / unsafe result, using the Google Safe Browsing API
-- **Scam Reports**: browse reports from other users, submit your own, and save the ones you want to keep
-- **Community Help**: ask a question, comment, rate posts from 1 to 5 stars, and save useful posts
-- **Profile**: pick an avatar (shape + color), and see your link check history, saved reports and saved help posts
-- **Safety tips** on the home page that change automatically
-- Sign-in required: every feature is only available after logging in
-- Responsive design for desktop and mobile
+- **Check a Link**: paste a URL and get a safe / unsafe result, using the Google Safe Browsing API. The page shows your recent checks (4 at a time, with **Show more**) and how many links you've checked in total.
+- **Scam Reports**: browse reports from other users, search them by keyword, and sort by newest, oldest or **most seen**. Tap **I've seen this** on a report you've also run into, save the ones you want to keep, and submit your own.
+- **Community Help**: ask a question, rate posts from 1 to 5 stars, and save useful posts. Each post shows its latest comments. Tap a post to open the full comment section, which fills the screen on phones. Posts load 15 at a time.
+- **Profile**: change your name and avatar (shape + color). See your link check history, your own reports and questions, and the reports and help posts you saved.
+- **Safety tips** on the home page that change automatically.
+- **Accounts**: sign up, log in, and reset a forgotten password by email. Every feature needs you to be logged in.
+- **Admin page**: admins can pick posts, reports, users or link checks and delete them from inside the app.
+- **Privacy**: other users only see your name and avatar, never your email.
+- **Safer deletes**: deleting a report, question or comment asks you to confirm first.
+- **Mobile-friendly**: on phones, each page has a header with a back button, and the bottom bar links to Home, Features and Profile.
 
 ---
 
@@ -44,15 +47,17 @@ To run the application locally:
    VITE_FIREBASE_APP_ID=...
    VITE_SAFE_BROWSING_API_KEY=...
    ```
-4. **Start the development server** by running `npm run dev`.
-5. Open the local address shown in your terminal (usually `http://localhost:5173`).
+4. **Set up Firebase** (only needed for a new Firebase project):
+   - In **Authentication**, turn on the **Email/Password** sign-in method.
+   - In **Firestore Database > Rules**, paste in the contents of [`firestore.rules`](firestore.rules) and click **Publish**. Posting won't work until the rules are published.
+5. **Start the development server** by running `npm run dev`.
+6. Open the local address shown in your terminal (usually `http://localhost:5173`).
 
 Once the application is running:
 
 1. Sign up or log in.
 2. Go to **Features** to check a link, read scam reports, or ask the community.
 3. Use the **Save** buttons on reports and help posts, then find them later in **Profile**.
-
 ---
 
 ## Project Structure
@@ -66,11 +71,17 @@ Once the application is running:
 │   ├── site-navbar.js   # <site-navbar> top bar
 │   ├── bottom-nav.js    # <bottom-nav> Home / Features / Profile
 │   ├── save-button.js   # shared Save / Saved button
+│   ├── saved.js         # saving and unsaving reports and help posts
+│   ├── seen.js          # "I've seen this" button on scam reports
+│   ├── public-profile.js # the names and avatars shown on posts
+│   ├── confirm-dialog.js # "Are you sure?" popup before deleting
+│   ├── admin-check.js   # checks whether the user is an admin
+│   ├── format.js        # date and time formatting
 │   └── ...              # page scripts share the page's name, e.g. community-help.js
 ├── styles/
 │   └── style.css
 ├── images/
-├── *.html               # one file per page (login, main, features, profile, ...)
+├── *.html               # one file per page (login, main, features, profile, admin, ...)
 ├── vite.config.js       # list of pages to build
 ├── FIRESTORE.md         # database structure
 ├── firestore.rules      # Firestore security rules
@@ -104,14 +115,16 @@ New pages must be added to the `pages` list in `vite.config.js`. Anything that r
 ### Limitations
 
 - A "safe" result only means the link isn't on Google's known threat lists. It can't guarantee a site is trustworthy.
-- Scam reports and help posts are not moderated.
+- Posts aren't checked before they appear. Admins can remove them afterwards, but users can't flag a post for an admin to look at.
+- Deleting a user on the admin page removes their data, but not their login. That has to be done in Firebase Authentication.
+- Users can't edit a report or question after posting it, or delete their own account.
 - Accessibility features can be further improved.
 
 ### Future Work
 
 - Show how many times a link has been checked by other users.
-- "My Reports" and "My Questions" lists on the profile page.
-- Search and filter for scam reports.
+- Let users flag a post or report for admins to review.
+- Edit your own posts, and delete your own account.
 - Dark mode.
 
 ---

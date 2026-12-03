@@ -19,7 +19,7 @@ users/{uid}
 └─ postedHelp/{postId}         title, href, createdAt
 
 publicProfiles/{uid}           name, avatar
-admins/{uid}                   (empty, added by hand)
+admins/{uid}                   (empty)
 scamReports/{reportId}         query, details, ownerId, ownerName, ownerAvatar, createdAt, seenBy
 helpPosts/{postId}             question, ownerId, ownerName, ownerAvatar, createdAt, ratings, comments
 ```
@@ -100,7 +100,7 @@ The author name always comes from `users/{uid}.name` (or "SafeLink user"), **nev
 
 ## `admins/{uid}`
 
-If this doc exists, that account is an admin. Add it by hand in the Firebase console (Start collection `admins`, document id = the user's uid from Authentication, no fields needed). The app can't write here.
+If this doc exists, that account is an admin. The app can only read it, never write it, so no one can make themselves an admin from the app.
 
 Admins see an **Admin** button on Profile that opens `admin.html`, where they can pick documents and delete them:
 
