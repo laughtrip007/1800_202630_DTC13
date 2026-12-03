@@ -4,6 +4,8 @@
 
 SafeLink is a client-side web app that helps people avoid online scams. Users can check whether a link is safe before opening it, read and share scam reports, and ask the community for help when something looks suspicious.
 
+**Theme: Older and Wiser.** Older adults are frequent targets of online scams. SafeLink helps them get "wiser" about scams: results are explained in plain language, tips and real reports show what scams look like, and anyone can ask the community before clicking. The app is designed to be easy to use: large buttons and tap areas, only three tabs (Home, Features, Profile), a confirmation before anything is deleted, and less animation for users who turn it off.
+
 Developed for the COMP 1800 course at BCIT, this project applies User-Centred Design practices and agile project management, and uses Firebase for sign-in and data storage.
 
 ---
@@ -104,9 +106,13 @@ New pages must be added to the `pages` list in `vite.config.js`. Anything that r
 
 ## Acknowledgments
 
-- Link safety results come from the [Google Safe Browsing API](https://developers.google.com/safe-browsing).
-- Icons from [Bootstrap Icons](https://icons.getbootstrap.com/).
-- Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
+- Link safety results come from the [Google Safe Browsing Lookup API (v4)](https://developers.google.com/safe-browsing/v4/lookup-api).
+- [Firebase docs](https://firebase.google.com/docs): [password authentication](https://firebase.google.com/docs/auth/web/password-auth), [batched writes](https://firebase.google.com/docs/firestore/manage-data/transactions#batched-writes), [query cursors](https://firebase.google.com/docs/firestore/query-data/query-cursors) and [security rules](https://firebase.google.com/docs/firestore/security/rules-conditions).
+- [Bootstrap 5.3 docs](https://getbootstrap.com/docs/5.3/) ([modal](https://getbootstrap.com/docs/5.3/components/modal/), [accordion](https://getbootstrap.com/docs/5.3/components/accordion/)) and [Bootstrap Icons](https://icons.getbootstrap.com/).
+- [MDN Web Docs](https://developer.mozilla.org/): [custom elements](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements), [`URL`](https://developer.mozilla.org/en-US/docs/Web/API/URL) and [`env()`](https://developer.mozilla.org/en-US/docs/Web/CSS/env).
+- [Vite multi-page apps](https://vite.dev/guide/build#multi-page-app).
+
+**AI use:** Our team used AI tools, including Claude (Anthropic), Grok (xAI), etc., to help plan the Firestore structure, write and debug code, and draft documentation. AI-generated code was reviewed and tested by the team before merging.
 
 ---
 
