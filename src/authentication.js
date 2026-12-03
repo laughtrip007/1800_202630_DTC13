@@ -78,13 +78,8 @@ export async function signupUser(name, email, password) {
     });
     // the public part (name + picture) that posts show, see src/public-profile.js
     await setDoc(doc(db, "publicProfiles", user.uid), { name: name, avatar: null });
-    console.log("Firestore user document created successfully!");
   } catch (error) {
-    // Information for debugging: show the error code
-    // In a real app, you might want to show a user-friendly message instead of the raw error.
-    // console.error("Error creating user document in Firestore:", error);
-    // console output may not be seen if redirection to main.html happens
-    // Therefore, we can try "alert".
+    // alert, because the page may redirect before a console message could be read
     alert(
       `Error creating user document:\n${error.code || ""}\n${error.message || error}`,
     );
@@ -114,31 +109,6 @@ export async function resetPassword(email) {
 export async function logoutUser() {
   await signOut(auth);
   window.location.href = "login.html";
-}
-
-// -------------------------------------------------------------
-// checkAuthState()
-// -------------------------------------------------------------
-// Observes changes in the user's authentication state (login/logout)
-// and updates the UI or redirects accordingly.
-//
-// If the user is on "main.html":
-//   - If logged in → displays "Hello, [Name]!"
-//   - If not logged in → redirects to "index.html"
-//
-// This function should be called once when the page loads.
-//
-// Usage:
-//   checkAuthState();
-// -------------------------------------------------------------
-export function checkAuthState() {
-  onAuthStateChanged(auth, (user) => {
-    if (window.location.pathname.endsWith("main.html")) {
-      if (!user) {
-        window.location.href = "login.html";
-      }
-    }
-  });
 }
 
 // -------------------------------------------------------------
